@@ -1,0 +1,125 @@
+/**
+ * 布局样式覆盖
+ * 用于确保背景主题能够正确应用到布局组件
+ * 这个文件主要处理一些特殊情况和兼容性问题
+ */
+
+/* 确保Ant Design Layout组件背景透明 */
+.ant-layout {
+  background: transparent !important;
+}
+
+/* 确保菜单背景透明，让主题色显示 */
+.ant-menu {
+  background: transparent !important;
+}
+
+/* 下拉菜单样式增强 */
+.ant-dropdown-menu {
+  backdrop-filter: blur(10px) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* 森林绿意和自然风格下的下拉菜单 */
+body.bg-forest-green .ant-dropdown-menu,
+body.bg-natural-style .ant-dropdown-menu {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+}
+
+/* 自然风格下的输入框和选择器 */
+body.bg-natural-style .ant-input,
+body.bg-natural-style .ant-select-selector {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(168, 159, 145, 0.5) !important;
+}
+
+body.bg-natural-style .ant-input:focus,
+body.bg-natural-style .ant-select-selector:focus {
+  border-color: #9dc183 !important;
+  box-shadow: 0 0 0 2px rgba(157, 193, 131, 0.3) !important;
+}
+
+/* 卡片组件样式增强 */
+body.bg-forest-green .ant-card,
+body.bg-natural-style .ant-card {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  backdrop-filter: blur(5px) !important;
+}
+
+/* 自然风格下的模态框样式 */
+body.bg-natural-style .ant-modal-content {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  backdrop-filter: blur(15px) !important;
+}
+
+body.bg-natural-style .ant-modal-header {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+body.bg-natural-style .ant-modal-title {
+  color: #333 !important;
+}
+
+body.bg-natural-style .ant-modal-body {
+  color: #666 !important;
+}
+
+/* 自然风格下的滚动条样式 */
+body.bg-natural-style ::-webkit-scrollbar-track {
+  background: rgba(157, 193, 131, 0.2) !important;
+}
+
+body.bg-natural-style ::-webkit-scrollbar-thumb {
+  background: rgba(141, 182, 0, 0.6) !important;
+  border-radius: 4px !important;
+}
+
+body.bg-natural-style ::-webkit-scrollbar-thumb:hover {
+  background: rgba(141, 182, 0, 0.8) !important;
+}
+
+/* 自然风格下的表格样式 */
+body.bg-natural-style .ant-table {
+  background: transparent !important;
+}
+
+body.bg-natural-style .ant-table-thead > tr > th {
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: #333 !important;
+  border-bottom-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+body.bg-natural-style .ant-table-tbody > tr > td {
+  border-bottom-color: rgba(0, 0, 0, 0.06) !important;
+  color: #666 !important;
+}
+
+body.bg-natural-style .ant-table-tbody > tr:hover > td {
+  background: rgba(0, 0, 0, 0.02) !important;
+}
+
+/* 自然风格下的分页器样式 */
+body.bg-natural-style .ant-pagination-item {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+body.bg-natural-style .ant-pagination-item a {
+  color: #666 !important;
+}
+
+body.bg-natural-style .ant-pagination-item-active {
+  border-color: #9dc183 !important;
+}
+
+body.bg-natural-style .ant-pagination-prev .ant-pagination-item-link,
+body.bg-natural-style .ant-pagination-next .ant-pagination-item-link {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+  color: #666 !important;
+}

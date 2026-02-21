@@ -1,0 +1,460 @@
+/**
+ * 全局背景样式定义
+ * 只保留：默认、森林绿意、自然风格
+ */
+
+/* 重置所有背景 */
+body {
+  transition: background 0.3s ease;
+}
+
+/* 移除其他背景类时的清理 */
+body:not(.bg-white):not(.bg-forest-green):not(.bg-natural-style)::before,
+body:not(.bg-white):not(.bg-forest-green):not(.bg-natural-style)::after {
+  display: none !important;
+}
+
+/* 白色背景主题 */
+body.bg-white {
+  background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 50%, #ffffff 100%) !important;
+  background-attachment: fixed !important;
+  position: relative;
+  color: #4b4b4b;
+}
+
+body.bg-white::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: radial-gradient(1px 1px at 50px 50px, rgba(0, 0, 0, 0.05), transparent),
+    radial-gradient(1px 1px at 100px 80px, rgba(0, 0, 0, 0.03), transparent),
+    radial-gradient(1px 1px at 150px 30px, rgba(0, 0, 0, 0.02), transparent);
+  background-repeat: repeat;
+  background-size: 200px 100px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+
+/* 森林绿意背景 */
+body.bg-forest-green {
+  background: linear-gradient(135deg, #66d9b5 0%, #4db99d 50%, #6d7577 100%) !important;
+  background-attachment: fixed !important;
+  position: relative;
+}
+
+body.bg-forest-green::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: radial-gradient(1px 1px at 35px 45px, rgba(255, 255, 255, 0.2), transparent),
+    radial-gradient(2px 2px at 85px 25px, rgba(255, 255, 255, 0.15), transparent),
+    radial-gradient(1px 1px at 135px 75px, rgba(255, 255, 255, 0.1), transparent);
+  background-repeat: repeat;
+  background-size: 170px 100px;
+  animation: forest-breeze 14s ease-in-out infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes forest-breeze {
+  0%,
+  100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(8px);
+  }
+}
+
+/* 自然风格主题 */
+body.bg-natural-style {
+  background: linear-gradient(135deg, #9dc183 0%, #8db600 50%, #a89f91 100%);
+  background-attachment: fixed;
+  background-size: cover;
+  color: #4b4b4b;
+}
+
+body.bg-natural-style::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(
+      circle at 20% 30%,
+      rgba(255, 255, 255, 0.2) 0%,
+      transparent 20%
+    ),
+    radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.2) 0%, transparent 20%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* 确保内容在背景之上 */
+#app {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+/* 确保背景预览不受全局背景影响 */
+.background-preview,
+.theme-preview,
+.current-preview,
+.preview-box {
+  background-attachment: local !important;
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+/* 防止伪元素影响预览 */
+.background-preview::before,
+.background-preview::after,
+.theme-preview::before,
+.theme-preview::after,
+.current-preview::before,
+.current-preview::after,
+.preview-box::before,
+.preview-box::after {
+  display: none !important;
+}
+
+/* 全局背景容器 */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+
+/* ========== 森林绿意主题布局样式 ========== */
+body.bg-forest-green #basicLayout .header,
+body.bg-forest-green .ant-layout-header {
+  background: linear-gradient(
+    135deg,
+    rgba(102, 217, 181, 0.95) 0%,
+    rgba(109, 117, 119, 0.95) 100%
+  ) !important;
+  backdrop-filter: blur(15px) !important;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 0 2px 20px rgba(102, 217, 181, 0.2) !important;
+}
+
+body.bg-forest-green #basicLayout .sider,
+body.bg-forest-green .ant-layout-sider {
+  background: linear-gradient(
+    180deg,
+    rgba(77, 185, 157, 0.9) 0%,
+    rgba(109, 117, 119, 0.9) 100%
+  ) !important;
+  backdrop-filter: blur(15px) !important;
+  border-right: 2px solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 2px 0 20px rgba(102, 217, 181, 0.1) !important;
+}
+
+body.bg-forest-green #basicLayout .header,
+body.bg-forest-green #basicLayout .header * {
+  color: white !important;
+  text-shadow: 0 1px 5px rgba(102, 217, 181, 0.3) !important;
+}
+
+body.bg-forest-green #basicLayout .sider .ant-menu {
+  background: transparent !important;
+}
+
+body.bg-forest-green #basicLayout .sider .ant-menu-item {
+  color: rgba(255, 255, 255, 0.7) !important;
+  border-radius: 6px !important;
+  margin: 4px 8px !important;
+}
+
+body.bg-forest-green #basicLayout .sider .ant-menu-item:hover {
+  background: rgba(102, 217, 181, 0.15) !important;
+  color: #66d9b5 !important;
+  box-shadow: 0 2px 10px rgba(102, 217, 181, 0.2) !important;
+}
+
+body.bg-forest-green #basicLayout .sider .ant-menu-item-selected {
+  background: rgba(102, 217, 181, 0.25) !important;
+  color: #66d9b5 !important;
+  box-shadow: 0 2px 15px rgba(102, 217, 181, 0.3) !important;
+}
+
+body.bg-forest-green #basicLayout .content {
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(5px) !important;
+  border-radius: 8px !important;
+  margin: 16px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
+}
+
+body.bg-forest-green #basicLayout .footer {
+  background: linear-gradient(
+    135deg,
+    rgba(77, 185, 157, 0.9) 0%,
+    rgba(109, 117, 119, 0.9) 100%
+  ) !important;
+  backdrop-filter: blur(10px) !important;
+  border-top: 2px solid rgba(255, 255, 255, 0.2) !important;
+  color: white !important;
+  text-shadow: 0 1px 3px rgba(102, 217, 181, 0.3) !important;
+}
+
+body.bg-forest-green #basicLayout .footer a {
+  color: rgba(255, 255, 255, 0.7) !important;
+  text-decoration: none !important;
+  transition: all 0.3s ease !important;
+}
+
+body.bg-forest-green #basicLayout .footer a:hover {
+  color: white !important;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5) !important;
+}
+
+body.bg-forest-green #basicLayout .header .ant-btn,
+body.bg-forest-green #basicLayout .header button {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: white !important;
+  backdrop-filter: blur(5px) !important;
+}
+
+body.bg-forest-green #basicLayout .header .ant-btn:hover,
+body.bg-forest-green #basicLayout .header button:hover {
+  background: rgba(255, 255, 255, 0.25) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  box-shadow: 0 2px 10px rgba(255, 255, 255, 0.15) !important;
+}
+
+body.bg-forest-green #basicLayout .header .ant-avatar {
+  border: 2px solid rgba(255, 255, 255, 0.4) !important;
+  box-shadow: 0 2px 10px rgba(255, 255, 255, 0.15) !important;
+}
+
+body.bg-forest-green #basicLayout .header .title {
+  color: white !important;
+  text-shadow: 0 2px 10px rgba(255, 255, 255, 0.4) !important;
+  font-weight: 700 !important;
+}
+
+/* ========== 自然风格主题布局样式 ========== */
+body.bg-natural-style #basicLayout .header,
+body.bg-natural-style .ant-layout-header {
+  background: rgba(157, 193, 131, 0.95) !important;
+  border-bottom: 1px solid #a89f91 !important;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 8px rgba(157, 193, 131, 0.2);
+}
+
+body.bg-natural-style #basicLayout .sider,
+body.bg-natural-style .ant-layout-sider {
+  background: rgba(157, 193, 131, 0.8) !important;
+  border-right: 1px solid #a89f91 !important;
+  backdrop-filter: blur(10px);
+}
+
+body.bg-natural-style #basicLayout .header,
+body.bg-natural-style #basicLayout .header * {
+  color: #4b4b4b !important;
+}
+
+body.bg-natural-style #basicLayout .sider .ant-menu {
+  background: transparent !important;
+  color: #4b4b4b !important;
+  border-right: none !important;
+}
+
+body.bg-natural-style #basicLayout .sider .ant-menu-item {
+  color: #4b4b4b !important;
+}
+
+body.bg-natural-style #basicLayout .sider .ant-menu-item:hover {
+  background: rgba(255, 255, 255, 0.3) !important;
+  color: #003366 !important;
+}
+
+body.bg-natural-style #basicLayout .sider .ant-menu-item-selected {
+  background: rgba(255, 255, 255, 0.5) !important;
+  color: #003366 !important;
+  border-right: 3px solid #003366 !important;
+}
+
+body.bg-natural-style #basicLayout .content {
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(5px);
+  border-radius: 8px;
+  margin: 16px;
+  padding: 24px;
+}
+
+body.bg-natural-style #basicLayout .footer {
+  background: transparent !important;
+  color: #4b4b4b !important;
+  border-top: 1px solid rgba(168, 159, 145, 0.3);
+}
+
+body.bg-natural-style #basicLayout .footer a {
+  color: #4b4b4b !important;
+}
+
+body.bg-natural-style #basicLayout .footer a:hover {
+  color: #003366 !important;
+  text-decoration: underline;
+}
+
+body.bg-natural-style #basicLayout .header .ant-btn,
+body.bg-natural-style #basicLayout .header button {
+  background: rgba(255, 255, 255, 0.3) !important;
+  border: 1px solid #a89f91 !important;
+  color: #4b4b4b !important;
+}
+
+body.bg-natural-style #basicLayout .header .ant-btn:hover,
+body.bg-natural-style #basicLayout .header button:hover {
+  background: rgba(255, 255, 255, 0.6) !important;
+  color: #003366 !important;
+  border-color: #003366 !important;
+}
+
+body.bg-natural-style #basicLayout .header .ant-avatar {
+  border: 2px solid #a89f91 !important;
+}
+
+body.bg-natural-style #basicLayout .header .title {
+  background: linear-gradient(to right, #4b4b4b, #003366);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: bold;
+}
+
+/* ========== 白色背景主题布局样式 ========== */
+body.bg-white #basicLayout .header,
+body.bg-white .ant-layout-header {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(245, 245, 245, 0.95) 100%
+  ) !important;
+  backdrop-filter: blur(10px) !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1) !important;
+}
+
+body.bg-white #basicLayout .sider,
+body.bg-white .ant-layout-sider {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(245, 245, 245, 0.95) 100%
+  ) !important;
+  backdrop-filter: blur(10px) !important;
+  border-right: 1px solid rgba(0, 0, 0, 0.1) !important;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1) !important;
+}
+
+body.bg-white #basicLayout .header,
+body.bg-white #basicLayout .header * {
+  color: #4b4b4b !important;
+}
+
+body.bg-white #basicLayout .sider .ant-menu {
+  background: transparent !important;
+}
+
+body.bg-white #basicLayout .sider .ant-menu-item {
+  color: #4b4b4b !important;
+  border-radius: 6px !important;
+  margin: 4px 8px !important;
+}
+
+body.bg-white #basicLayout .sider .ant-menu-item:hover {
+  background: rgba(0, 0, 0, 0.05) !important;
+  color: #003366 !important;
+}
+
+body.bg-white #basicLayout .sider .ant-menu-item-selected {
+  background: rgba(0, 51, 102, 0.1) !important;
+  color: #003366 !important;
+  box-shadow: 0 2px 10px rgba(0, 51, 102, 0.1) !important;
+}
+
+body.bg-white #basicLayout .content {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(5px) !important;
+  border-radius: 8px !important;
+  margin: 16px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
+}
+
+body.bg-white #basicLayout .footer {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(245, 245, 245, 0.95) 100%
+  ) !important;
+  backdrop-filter: blur(10px) !important;
+  border-top: 1px solid rgba(0, 0, 0, 0.1) !important;
+  color: #4b4b4b !important;
+}
+
+body.bg-white #basicLayout .footer a {
+  color: #4b4b4b !important;
+}
+
+body.bg-white #basicLayout .footer a:hover {
+  color: #003366 !important;
+}
+
+body.bg-white #basicLayout .header .ant-btn,
+body.bg-white #basicLayout .header button {
+  background: rgba(0, 51, 102, 0.1) !important;
+  border: 1px solid rgba(0, 0, 0, 0.2) !important;
+  color: #4b4b4b !important;
+  backdrop-filter: blur(5px) !important;
+}
+
+body.bg-white #basicLayout .header .ant-btn:hover,
+body.bg-white #basicLayout .header button:hover {
+  background: rgba(0, 51, 102, 0.2) !important;
+  border-color: #003366 !important;
+  color: #003366 !important;
+}
+
+body.bg-white #basicLayout .header .ant-avatar {
+  border: 2px solid rgba(0, 0, 0, 0.1) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1) !important;
+}
+
+body.bg-white #basicLayout .header .title {
+  color: #003366 !important;
+  font-weight: 700 !important;
+}
+
+/* ========== 响应式优化 ========== */
+@media (max-width: 768px) {
+  body.bg-forest-green::before {
+    background-size: 120px 70px;
+  }
+
+  /* 移动端导航栏优化 */
+  body.bg-forest-green #basicLayout .header,
+  body.bg-natural-style #basicLayout .header,
+  body.bg-white #basicLayout .header {
+    padding: 0 16px !important;
+  }
+
+  body.bg-forest-green #basicLayout .header .title,
+  body.bg-natural-style #basicLayout .header .title,
+  body.bg-white #basicLayout .header .title {
+    font-size: 16px !important;
+  }
+}

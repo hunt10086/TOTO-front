@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find:*)",
+      "Bash(npm run type-check:*)",
+      "WebSearch",
+      "WebFetch(domain:www.antdv.com)",
+      "WebFetch(domain:ant-design.vuejs.org)",
+      "Bash(npm run build -- --dry-run)",
+      "Bash(npx vue-tsc --noEmit --skipLibCheck src/pages/user/UserProfilePage.vue)",
+      "Bash(npm run dev)"
+    ],
+    "deny": []
+  }
+}
